@@ -1,0 +1,19 @@
+<h1>Template driven form</h1>
+<form action="" #myform="ngForm" (ngSubmit)="adddeatils(myform.value)">
+    <label for="name">Name:</label>
+    <input #name="ngModel" id="name" name="name" ngModel required />
+    <span *ngIf="name.invalid && name.touched">Name is required </span>
+    <br />
+    <br />
+    
+    <br />
+    <label for="email">Email:</label>
+    <input #email="ngModel" id="email" name="email" ngModel required email  />
+    <span *ngIf="email.invalid && email.touched">Enter valid email </span>
+    <br />
+    <br />
+    
+    <br />
+    
+    <button type="submit" [disabled]="myform.invalid">Submit</button>
+</form>
